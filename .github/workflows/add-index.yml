@@ -1,0 +1,22 @@
+name: add-index
+on:
+  workflow_dispatch:
+  push:
+    paths-ignore:
+      - 'index.html'
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: fetch app
+        run: curl -sL -o index.html "https://drive.usercontent.google.com/download?id=1OPT5CgQlaIZaD6lLgX8GgtWyF1T8AtEU&export=download&confirm=t"
+      - name: commit
+        run: |
+          git config user.name "instinct-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add index.html
+          git diff --cached --quiet || git commit -m "add index.html"
+          git push
